@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart Grievance</title>
+    <link rel="stylesheet" href="admindashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        window.EMAILJS_CONFIG = {
+            SERVICE_ID: 'service_b7mkf7b',
+            TEMPLATE_ID: 'template_ukye6ta',
+            PUBLIC_KEY: 'XXkaQ6EGOulnEcS-7',
+            APP_NAME: 'GeoTag'
+        };
+    </script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="/civicconnect-logo.svg" alt="CivicConnect logo" class="sidebar-logo">
+                <p>Admin Control Panel</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="complaints" onclick="switchTab('complaints')">
+                    <i class="fa-solid fa-triangle-exclamation"></i> All Complaints
+                </button>
+                <button class="nav-btn" data-tab="resolved" onclick="switchTab('resolved')">
+                    <i class="fa-solid fa-circle-check"></i> Resolved Complaints
+                </button>
+                <button class="nav-btn" data-tab="users" onclick="switchTab('users')">
+                    <i class="fa-solid fa-users"></i> User Management
+                </button>
+                <a href="index.html" class="nav-btn logout">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1>Admin Overview</h1>
+                    <p>Manage civic issues and monitor users.</p>
+                </div>
+                <div class="admin-profile">
+                    <span>Admin</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card border-blue">
+                    <div>
+                        <p>Total Complaints</p>
+                        <h3 id="stat-total">0</h3>
+                    </div>
+                    <i class="fa-solid fa-file-lines fa-2x text-blue"></i>
+                </div>
+                <div class="stat-card border-orange">
+                    <div>
+                        <p>Pending Action</p>
+                        <h3 id="stat-pending">0</h3>
+                    </div>
+                    <i class="fa-solid fa-clock fa-2x text-orange"></i>
+                </div>
+            </div>
+
+            <section id="complaints-section" class="data-section active-section">
+                <div class="section-header">
+                    <h3>Recent Grievances</h3>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Issue ID</th>
+                                <th>Reported By</th>
+                                <th>Category & Location</th>
+                                <th>Date</th>
+                                <th>Upvotes</th>
+                                <th>Status Control</th>
+                            </tr>
+                        </thead>
+                        <tbody id="complaints-tbody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="users-section" class="data-section">
+                <div class="section-header">
+                    <h3>Registered Users</h3>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name & Email</th>
+                                <th>Joined Date</th>
+                                <th>Total Reports</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="resolved-section" class="data-section">
+                <div class="section-header">
+                    <h3>Resolved Grievances</h3>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Issue ID</th>
+                                <th>Reported By</th>
+                                <th>Category & Location</th>
+                                <th>Date</th>
+                                <th>Upvotes</th>
+                                <th>Status Control</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resolved-complaints-tbody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="admindashboard.js"></script>
+</body>
+</html>

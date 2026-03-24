@@ -1,0 +1,14 @@
+.mongodb/
+# Local / generated
+node_modules/
+backend/node_modules/
+.vite/
+dist/
+build/
+.env
+backend/.env
+.mongodb/
+*.log
+# Tooling
+/tools/
+PortableGit-*.7z.exe

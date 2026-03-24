@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicConnect - Smart Grievance Tracker</title>
+    <link rel="stylesheet" href="frontpage.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/civicconnect-logo.svg" alt="CivicConnect logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <button class="btn-primary" onclick="openModal()">Login / Sign Up</button>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-lockup">
+                    <img src="/civicconnect-logo.svg" alt="CivicConnect logo" class="title-logo">
+                    <span>Report Civic Issues using</span>
+                </span>
+                <br>
+                <span class="highlight">Geo-Location Intelligence</span>
+            </h1>
+            <p>Empowering citizens to report potholes, garbage, and street light failures with a single click. We use GPS data to pinpoint the exact location for faster resolution.</p>
+            <button class="btn-cta" onclick="openModal()">Get Started</button>
+        </div>
+        <div class="hero-image">
+            <div class="map-illustration">
+                <div class="pin pin-1"></div>
+                <div class="pin pin-2"></div>
+                <div class="pin pin-3"></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <h2>How It Works</h2>
+        <div class="feature-grid">
+            <div class="card">
+                <div class="icon">📍</div>
+                <h3>Geo-Tagging</h3>
+                <p>Automatically captures your exact GPS coordinates (Latitude & Longitude) when you snap a photo.</p>
+            </div>
+            <div class="card">
+                <div class="icon">📸</div>
+                <h3>Smart Evidence</h3>
+                <p>Upload photos directly from your camera. Our system categorizes the issue automatically.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🚀</div>
+                <h3>Real-Time Tracking</h3>
+                <p>Track the status of your complaint from "Pending" to "Resolved" on a live city map.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-content">
+            <h2>Why Smart-Grievance?</h2>
+            <p>Traditional methods of reporting civic issues are slow and lack transparency. <strong>CivicConnect</strong> bridges the gap between citizens and municipal authorities using modern web technologies.</p>
+            <ul class="stats">
+                <li><strong>100%</strong> Digital Process</li>
+                <li><strong>GPS</strong> Precision</li>
+                <li><strong>24/7</strong> Availability</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <img src="/civicconnect-logo.svg" alt="CivicConnect logo" class="footer-logo">
+        <p>&copy; 2026 CivicConnect Project. B.Sc. IT Final Year.</p>
+    </footer>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img src="/civicconnect-logo.svg" alt="CivicConnect logo" class="modal-logo">
+            <h2>Welcome Back</h2>
+            <p>Please enter your details to access the dashboard.</p>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="student@college.edu" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-full">Login to Dashboard</button>
+            </form>
+            <p class="switch-form">Don't have an account? <a href="signup.html">Sign Up</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        const modal = document.getElementById("loginModal");
+        const ADMIN_EMAIL = 'rudramodgil303@gmail.com';
+        const ADMIN_PASSWORD = 'rudra0606';
+
+        function openModal() {
+            modal.style.display = "flex";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Auto-open modal if redirected from signup
+        window.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('showLogin') === 'true') {
+                openModal();
+            }
+        });
+
+        // Close modal if user clicks outside of it
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Login Logic -> Calls Backend API
+        async function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            const btn = event.target.querySelector('button');
+            btn.innerHTML = "Logging in...";
+            btn.disabled = true;
+            btn.style.opacity = "0.7";
+
+            try {
+                if (email.toLowerCase() === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                    localStorage.setItem('user', JSON.stringify({
+                        id: 'admin',
+                        fullname: 'Admin',
+                        email: ADMIN_EMAIL,
+                        role: 'admin'
+                    }));
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('isAdmin', 'true');
+                    sessionStorage.setItem('sessionActive', 'true');
+                    alert("Admin login successful! Redirecting to Admin Dashboard...");
+                    setTimeout(() => {
+                        window.location.href = "admindashboard.html";
+                    }, 800);
+                    return;
+                }
+
+                localStorage.removeItem('isAdmin');
+
+                const response = await fetch('http://localhost:5000/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert("Login Successful! Redirecting to Dashboard...");
+                    
+                    // Store user info in localStorage
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    localStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('sessionActive', 'true');
+                    
+                    // Redirect to userdashboard after 1.5 seconds
+                    setTimeout(() => {
+                        window.location.href = "userdashboard.html"; 
+                    }, 1500);
+                } else {
+                    alert("Error: " + data.message);
+                    btn.innerHTML = "Login to Dashboard";
+                    btn.disabled = false;
+                    btn.style.opacity = "1";
+                }
+            } catch (error) {
+                alert("Connection error: " + error.message);
+                console.error('Login error:', error);
+                btn.innerHTML = "Login to Dashboard";
+                btn.disabled = false;
+                btn.style.opacity = "1";
+            }
+        }
+    </script>
+</body>
+</html>

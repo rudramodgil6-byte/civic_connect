@@ -1,0 +1,241 @@
+:root {
+    --primary: #2f9d8f;
+    --primary-dark: #1f7a6b;
+    --text-dark: #173a35;
+    --text-light: #5f7f78;
+    --bg: #edf6f0;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top right, #d9efe2 0%, #edf6f0 45%, #f4f4e9 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    width: 900px;
+    height: 600px;
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Left Side (Brand) --- */
+.brand-section {
+    flex: 1;
+    background: linear-gradient(145deg, #2f9d8f 0%, #1f7a6b 100%);
+    color: var(--white);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-section h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    z-index: 10;
+}
+
+.brand-section p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    z-index: 10;
+    max-width: 80%;
+}
+
+.brand-logo {
+    width: 250px;
+    max-width: 80%;
+    height: auto;
+    margin-bottom: 1.25rem;
+    padding: 0.5rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    z-index: 10;
+}
+
+/* Abstract Circles Animation */
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+.c1 { width: 300px; height: 300px; top: -50px; left: -50px; }
+.c2 { width: 200px; height: 200px; bottom: 50px; right: -50px; }
+.c3 { width: 100px; height: 100px; bottom: 200px; right: 50px; opacity: 0.2; }
+
+/* --- Right Side (Form) --- */
+.form-section {
+    flex: 1.2;
+    padding: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 350px;
+}
+
+.header {
+    margin-bottom: 2rem;
+}
+
+.header h2 {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* Form Styles */
+.input-group {
+    margin-bottom: 1.2rem;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(47, 157, 143, 0.15);
+}
+
+.row {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.9rem;
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 1rem;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: rgba(47, 157, 143, 0.08);
+}
+
+.otp-form {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #cbd5e1;
+}
+
+.hidden {
+    display: none;
+}
+
+.status-message {
+    margin-top: 0.85rem;
+    min-height: 20px;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.status-message.success {
+    color: #15803d;
+}
+
+.status-message.error {
+    color: #dc2626;
+}
+
+.footer-text {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.footer-text a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-text a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+    }
+    .brand-section {
+        flex: 0.3;
+        padding: 2rem;
+    }
+    .brand-logo {
+        width: 200px;
+        margin-bottom: 0.9rem;
+    }
+    .brand-section h1 { font-size: 2rem; }
+    .form-section { flex: 1; padding: 2rem; }
+}

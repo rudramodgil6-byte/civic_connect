@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - CivicConnect</title>
+    <link rel="stylesheet" href="userdashboard.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="/civicconnect-logo.svg" alt="CivicConnect logo">
+            </div>
+            
+            <nav class="menu">
+                <a href="#" class="active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="http://localhost:5173/" id="fileComplaintLink" class="report-btn"><i data-lucide="plus-circle"></i> File Complaint</a>
+                <a href="#"><i data-lucide="list"></i> My History</a>
+                <a href="#profileSection"><i data-lucide="user"></i> Profile</a>
+                <a href="#"><i data-lucide="settings"></i> Settings</a>
+            </nav>
+
+            <div class="logout">
+                <a href="index.html"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header>
+                <div class="welcome-text">
+                    <h1>Welcome back, <span id="username">Alex</span>! 👋</h1>
+                    <p>Here is what's happening in your city today.</p>
+                </div>
+                <div class="user-profile">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="User Avatar">
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card blue">
+                    <div class="icon-bg"><i data-lucide="file-text"></i></div>
+                    <div>
+                        <h3 id="totalReports">0</h3>
+                        <p>Total Reports</p>
+                    </div>
+                </div>
+                <div class="stat-card green">
+                    <div class="icon-bg"><i data-lucide="check-circle"></i></div>
+                    <div>
+                        <h3 id="resolvedReports">0</h3>
+                        <p>Resolved</p>
+                    </div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="icon-bg"><i data-lucide="clock"></i></div>
+                    <div>
+                        <h3 id="pendingReports">0</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="active-tracker">
+                <h2>Latest Active Complaint</h2>
+                <div class="tracker-card">
+                    <div class="tracker-info">
+                        <span class="tag" id="latestComplaintId">No complaints yet</span>
+                        <h3 id="latestComplaintTitle">File a complaint to see it here.</h3>
+                        <p id="latestComplaintDate">Reported on: -</p>
+                    </div>
+                    
+                    <div class="progress-wrapper">
+                        <div class="progress-step completed">
+                            <div class="circle"><i data-lucide="check"></i></div>
+                            <p>Submitted</p>
+                        </div>
+                        <div class="progress-line completed"></div>
+                        <div class="progress-step completed">
+                            <div class="circle"><i data-lucide="search"></i></div>
+                            <p>Verified</p>
+                        </div>
+                        <div class="progress-line active"></div>
+                        <div class="progress-step active">
+                            <div class="circle"><i data-lucide="hammer"></i></div>
+                            <p>In Progress</p>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step">
+                            <div class="circle"><i data-lucide="flag"></i></div>
+                            <p>Resolved</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="history-section">
+                <div class="section-header">
+                    <h2>Recent History</h2>
+                    <button class="btn-text">View All</button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #64748b;">Loading complaints...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="profile-section" id="profileSection">
+                <div class="section-header">
+                    <h2>Edit Profile</h2>
+                </div>
+                <div class="profile-card">
+                    <form id="profileForm">
+                        <div class="profile-grid">
+                            <div class="field-group">
+                                <label for="profileEmail">Email Address</label>
+                                <input type="email" id="profileEmail" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="profilePhone">Mobile Number</label>
+                                <input type="tel" id="profilePhone" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword" placeholder="Required only for password change">
+                            </div>
+                            <div class="field-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" minlength="6" placeholder="Leave blank to keep current password">
+                            </div>
+                            <div class="field-group">
+                                <label for="confirmNewPassword">Confirm New Password</label>
+                                <input type="password" id="confirmNewPassword" minlength="6" placeholder="Re-enter new password">
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <button type="submit" id="saveProfileBtn" class="btn-primary">Save Profile</button>
+                            <p id="profileMessage" class="profile-message"></p>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:5000';
+
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const user = localStorage.getItem('user');
+            const hasActiveSession = sessionStorage.getItem('sessionActive') === 'true';
+
+            if (!isLoggedIn || !user || !hasActiveSession) {
+                localStorage.removeItem('user');
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('isAdmin');
+                sessionStorage.removeItem('sessionActive');
+                alert('Please log in first');
+                window.location.href = 'frontpage.html';
+                return false;
+            }
+            return true;
+        }
+
+        function formatDate(dateValue) {
+            const date = new Date(dateValue);
+            if (Number.isNaN(date.getTime())) return '-';
+            return date.toLocaleDateString(undefined, {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function formatDateTime(dateValue) {
+            const date = new Date(dateValue);
+            if (Number.isNaN(date.getTime())) return '-';
+            return date.toLocaleString();
+        }
+
+        function updateStats(complaints) {
+            const total = complaints.length;
+            const resolved = complaints.filter(c => c.status === 'Resolved').length;
+            const pending = complaints.filter(c => c.status !== 'Resolved').length;
+
+            document.getElementById('totalReports').textContent = String(total);
+            document.getElementById('resolvedReports').textContent = String(resolved);
+            document.getElementById('pendingReports').textContent = String(pending);
+        }
+
+        function updateLatestComplaint(complaints) {
+            const latest = complaints.find(c => c.status !== 'Resolved') || complaints[0];
+
+            const idEl = document.getElementById('latestComplaintId');
+            const titleEl = document.getElementById('latestComplaintTitle');
+            const dateEl = document.getElementById('latestComplaintDate');
+
+            if (!latest) {
+                idEl.textContent = 'No complaints yet';
+                titleEl.textContent = 'File a complaint to see it here.';
+                dateEl.textContent = 'Reported on: -';
+                return;
+            }
+
+            const shortId = (latest._id || '').toString().slice(-6).toUpperCase() || 'CMP';
+            idEl.textContent = `#${shortId}`;
+            titleEl.textContent = `${latest.type || 'Complaint'} at (${Number(latest.lat).toFixed(4)}, ${Number(latest.lng).toFixed(4)})`;
+            dateEl.textContent = `Reported on: ${formatDate(latest.createdAt)} | Status: ${latest.status || 'Pending'}`;
+        }
+
+        function updateHistoryTable(complaints) {
+            const tbody = document.getElementById('historyTableBody');
+            if (!tbody) return;
+
+            if (!complaints.length) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #64748b;">No complaints found.</td></tr>';
+                return;
+            }
+
+            const rows = complaints.slice(0, 10).map((complaint) => {
+                const shortId = (complaint._id || '').toString().slice(-6).toUpperCase() || 'CMP';
+                const status = complaint.status || 'Pending';
+                const statusClass = status === 'Resolved' ? 'resolved' : 'pending';
+
+                return `
+                    <tr>
+                        <td>#${shortId}</td>
+                        <td><span class="cat-badge">${complaint.type || 'General'}</span></td>
+                        <td>${Number(complaint.lat).toFixed(4)}, ${Number(complaint.lng).toFixed(4)}</td>
+                        <td>${formatDateTime(complaint.createdAt)}</td>
+                        <td><span class="status-badge ${statusClass}">${status}</span></td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.innerHTML = rows;
+        }
+
+        async function loadComplaintsForUser(userObj) {
+            const userId = userObj.id || userObj._id || userObj.email;
+            if (!userId) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/complaints?userId=${encodeURIComponent(userId)}`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Failed to load complaints');
+                }
+
+                const complaints = Array.isArray(data.complaints) ? data.complaints : [];
+                updateStats(complaints);
+                updateLatestComplaint(complaints);
+                updateHistoryTable(complaints);
+            } catch (error) {
+                console.error('Complaint load error:', error);
+                updateStats([]);
+                updateLatestComplaint([]);
+                updateHistoryTable([]);
+            }
+        }
+
+        async function loadUserProfile(userObj) {
+            const userId = userObj.id || userObj._id || '';
+            if (!userId) return userObj;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/users/${encodeURIComponent(userId)}`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Failed to load profile');
+                }
+
+                const mergedUser = { ...userObj, ...data.user };
+                localStorage.setItem('user', JSON.stringify(mergedUser));
+                return mergedUser;
+            } catch (error) {
+                console.error('Profile load error:', error);
+                return userObj;
+            }
+        }
+
+        function fillProfileForm(userObj) {
+            const emailInput = document.getElementById('profileEmail');
+            const phoneInput = document.getElementById('profilePhone');
+            if (!emailInput || !phoneInput) return;
+            emailInput.value = userObj.email || '';
+            phoneInput.value = userObj.phone || '';
+        }
+
+        function showProfileMessage(message, type) {
+            const profileMessage = document.getElementById('profileMessage');
+            if (!profileMessage) return;
+
+            profileMessage.textContent = message || '';
+            profileMessage.classList.remove('success', 'error');
+            if (type) profileMessage.classList.add(type);
+        }
+
+        function wireProfileForm(userObj) {
+            const profileForm = document.getElementById('profileForm');
+            const saveProfileBtn = document.getElementById('saveProfileBtn');
+            if (!profileForm || !saveProfileBtn) return;
+
+            fillProfileForm(userObj);
+
+            profileForm.addEventListener('submit', async function(event) {
+                event.preventDefault();
+
+                const email = document.getElementById('profileEmail').value.trim();
+                const phone = document.getElementById('profilePhone').value.trim();
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+
+                if (!email || !phone) {
+                    showProfileMessage('Email and mobile number are required.', 'error');
+                    return;
+                }
+
+                if (newPassword && newPassword !== confirmNewPassword) {
+                    showProfileMessage('New password and confirm password do not match.', 'error');
+                    return;
+                }
+
+                if (newPassword && newPassword.length < 6) {
+                    showProfileMessage('New password must be at least 6 characters.', 'error');
+                    return;
+                }
+
+                const userId = userObj.id || userObj._id || '';
+                if (!userId) {
+                    showProfileMessage('Session expired. Please log in again.', 'error');
+                    return;
+                }
+
+                const payload = { email, phone };
+                if (newPassword) {
+                    payload.currentPassword = currentPassword;
+                    payload.newPassword = newPassword;
+                }
+
+                try {
+                    saveProfileBtn.disabled = true;
+                    saveProfileBtn.textContent = 'Saving...';
+                    showProfileMessage('');
+
+                    const response = await fetch(`${API_BASE_URL}/api/users/${encodeURIComponent(userId)}/profile`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const data = await response.json();
+                    if (!response.ok) {
+                        throw new Error(data.message || 'Failed to update profile');
+                    }
+
+                    const updatedUser = { ...userObj, ...data.user };
+                    userObj.email = updatedUser.email;
+                    userObj.phone = updatedUser.phone;
+                    localStorage.setItem('user', JSON.stringify(updatedUser));
+
+                    document.getElementById('newPassword').value = '';
+                    document.getElementById('confirmNewPassword').value = '';
+                    document.getElementById('currentPassword').value = '';
+
+                    showProfileMessage('Profile updated successfully.', 'success');
+                } catch (error) {
+                    console.error('Profile update error:', error);
+                    showProfileMessage(error.message || 'Could not update profile.', 'error');
+                } finally {
+                    saveProfileBtn.disabled = false;
+                    saveProfileBtn.textContent = 'Save Profile';
+                }
+            });
+        }
+
+        function wireComplaintLink() {
+            const fileComplaintLink = document.getElementById('fileComplaintLink');
+            if (!fileComplaintLink) return;
+
+            fileComplaintLink.addEventListener('click', function(e) {
+                try {
+                    e.preventDefault();
+
+                    const user = localStorage.getItem('user');
+                    const isLoggedIn = localStorage.getItem('isLoggedIn');
+                    const hasActiveSession = sessionStorage.getItem('sessionActive') === 'true';
+                    const dashboardUrl = new URL('http://localhost:5173/');
+
+                    if (user && isLoggedIn && hasActiveSession) {
+                        const encodedUser = btoa(encodeURIComponent(user))
+                            .replace(/\+/g, '-')
+                            .replace(/\//g, '_')
+                            .replace(/=+$/g, '');
+                        dashboardUrl.searchParams.set('user', encodedUser);
+                        dashboardUrl.searchParams.set('loggedIn', 'true');
+                    }
+
+                    window.location.href = dashboardUrl.toString();
+                } catch (error) {
+                    console.error('Failed to open complaint dashboard:', error);
+                    window.location.href = 'http://localhost:5173/';
+                }
+            });
+        }
+
+        function wireLogout() {
+            const logoutLink = document.querySelector('.logout a');
+            if (!logoutLink) return;
+
+            logoutLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('user');
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('isAdmin');
+                sessionStorage.removeItem('sessionActive');
+                window.location.href = 'frontpage.html';
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', async function() {
+            if (!checkLoginStatus()) return;
+
+            let user = JSON.parse(localStorage.getItem('user'));
+            user = await loadUserProfile(user);
+
+            if (user && user.fullname) {
+                document.getElementById('username').textContent = user.fullname;
+                document.querySelector('.user-profile img').src =
+                    `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.fullname)}`;
+            }
+
+            wireComplaintLink();
+            wireLogout();
+            wireProfileForm(user);
+            loadComplaintsForUser(user);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

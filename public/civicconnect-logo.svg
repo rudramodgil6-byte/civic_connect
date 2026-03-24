@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-labelledby="title desc">
+  <title id="title">CivicConnect Logo</title>
+  <desc id="desc">Hand placing a sustainable location pin with CivicConnect text.</desc>
+
+  <defs>
+    <linearGradient id="pinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7fd1c4" />
+      <stop offset="100%" stop-color="#2f9d8f" />
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f9d8f" />
+      <stop offset="100%" stop-color="#1f7a6b" />
+    </linearGradient>
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <g filter="url(#softShadow)">
+    <ellipse cx="210" cy="175" rx="52" ry="14" fill="#adcac4" opacity="0.6" />
+    <path
+      d="M210 65c37 0 67 30 67 67c0 54-67 120-67 120s-67-66-67-120c0-37 30-67 67-67z"
+      fill="url(#pinGrad)"
+    />
+    <circle cx="210" cy="130" r="38" fill="#e4f3ef" />
+    <path
+      d="M208 228V136c0-11 9-20 20-20h2c-2 21-13 39-22 53c-8-11-18-22-31-27c7 27 16 53 31 86z"
+      fill="url(#leafGrad)"
+    />
+    <path d="M210 163c17 0 28 12 33 28c-19-2-29-13-33-28z" fill="#2f9d8f" />
+  </g>
+
+  <g fill="#1f7a6b">
+    <path d="M145 49c28 5 48 18 69 35l-13 13c-20-17-38-27-59-32c-7-2-8-13 3-16z" />
+    <path d="M195 56c25 2 45 9 65 21l-12 12c-18-9-33-14-54-17c-8-1-7-14 1-16z" />
+    <path d="M234 65c21-2 36-1 55 4v39h-25c-14 9-22 21-33 34l-19-10c6-15 12-30 22-44z" />
+    <rect x="298" y="58" width="23" height="52" />
+  </g>
+
+  <text x="210" y="318" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="56" font-weight="700" fill="#0f5f58">
+    Civic<tspan fill="#1f7a6b" font-weight="500">Connect</tspan>
+  </text>
+  <text x="210" y="356" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" fill="#2c7469">
+    Sustainable Neighborhood Action
+  </text>
+</svg>
