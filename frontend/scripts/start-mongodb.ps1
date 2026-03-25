@@ -2,8 +2,8 @@ $ErrorActionPreference = 'Stop'
 
 $port = 27017
 $timeoutSeconds = 20
-$projectRoot = Resolve-Path (Join-Path $PSScriptRoot '..')
-$mongoDir = Join-Path $projectRoot '.mongodb'
+$projectRoot = Resolve-Path (Join-Path $PSScriptRoot '..\..')
+$mongoDir = Join-Path $projectRoot 'database\.mongodb'
 $dbPath = Join-Path $mongoDir 'data'
 $logPath = Join-Path $mongoDir 'mongod.log'
 $pidPath = Join-Path $mongoDir 'mongod.pid'

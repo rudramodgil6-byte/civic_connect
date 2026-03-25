@@ -11,4 +11,5 @@ backend/.env
 *.log
 # Tooling
 /tools/
+frontend/tools/
 PortableGit-*.7z.exe

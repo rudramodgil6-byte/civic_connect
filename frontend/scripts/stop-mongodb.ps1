@@ -2,8 +2,8 @@ $ErrorActionPreference = 'Stop'
 
 $port = 27017
 $timeoutSeconds = 20
-$projectRoot = Resolve-Path (Join-Path $PSScriptRoot '..')
-$pidPath = Join-Path (Join-Path $projectRoot '.mongodb') 'mongod.pid'
+$projectRoot = Resolve-Path (Join-Path $PSScriptRoot '..\..')
+$pidPath = Join-Path (Join-Path $projectRoot 'database\.mongodb') 'mongod.pid'
 
 function Get-Listener {
   return Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1

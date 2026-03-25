@@ -4,8 +4,9 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const rootDir = path.resolve(__dirname, '..');
-const backendDir = path.join(rootDir, 'backend');
+const frontendDir = path.resolve(__dirname, '..');
+const projectRoot = path.resolve(frontendDir, '..');
+const backendDir = path.join(projectRoot, 'backend');
 const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 function startProcess(label, args, cwd) {
@@ -22,7 +23,7 @@ function startProcess(label, args, cwd) {
   return child;
 }
 
-const frontend = startProcess('frontend', ['run', 'dev:frontend'], rootDir);
+const frontend = startProcess('frontend', ['run', 'dev:frontend'], frontendDir);
 const backend = startProcess('backend', ['run', 'dev'], backendDir);
 
 let shuttingDown = false;
